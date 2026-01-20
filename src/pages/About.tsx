@@ -119,7 +119,10 @@ function TeamSection({ teamMembers }: { teamMembers: TeamMemberData[] }) {
         viewport={{ once: true }}
         className="text-center mb-12"
       >
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Team</h2>
+        <h2 
+          className="text-5xl font-normal text-gray-900 mb-4"
+          style={{ fontFamily: '"Instrument Serif"' }}
+        >Our Team</h2>
         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
           We pride ourselves in our strong work ethic, relevant work experience and academic
           backgrounds which drive us to excel in our service delivery. Our leadership leads by
@@ -129,12 +132,12 @@ function TeamSection({ teamMembers }: { teamMembers: TeamMemberData[] }) {
       </motion.div>
 
       <div 
-        className="team-layout" 
+        className="team-layout border-t border-b border-dotted border-gray-300" 
         data-cursor-element-id="cursor-el-1" 
-        style={{ width: '100%', paddingLeft: '32px', paddingRight: '32px' }}
+        style={{ width: '100%', paddingLeft: '32px', paddingRight: '32px', marginTop: '24px', marginBottom: '24px', paddingTop: '32px', paddingBottom: '32px' }}
       >
           {/* Left: Featured Profile Card */}
-          <div className="team-featured-card bg-white rounded-lg shadow-lg p-8">
+          <div className="team-featured-card pt-8 pr-8 pl-8">
             <div className="team-featured-content" key={activeMember.id}>
               <div className="team-featured-header flex items-start gap-6 mb-6">
                 <div className="team-featured-photo flex-shrink-0">
@@ -160,7 +163,7 @@ function TeamSection({ teamMembers }: { teamMembers: TeamMemberData[] }) {
             </div>
 
             {/* Navigation Arrows */}
-            <div className="team-nav-arrows flex items-center justify-between mt-8 pt-8 border-t border-gray-200">
+            <div className="team-nav-arrows flex items-center justify-between mt-8 pt-8">
               {activeMember.linkedIn ? (
                 <a
                   href={activeMember.linkedIn}
@@ -252,7 +255,7 @@ function TeamSection({ teamMembers }: { teamMembers: TeamMemberData[] }) {
             <div className="team-join-link mt-8">
               <Link
                 to="/careers"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-brand text-white rounded-md hover:bg-brand-dark transition-colors font-medium"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-brand text-white rounded-none hover:bg-brand-dark transition-colors font-medium"
               >
                 <div>Join our team</div>
                 <div className="w-4 h-4">

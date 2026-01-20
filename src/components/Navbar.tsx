@@ -7,7 +7,6 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
-  const isHomePage = location.pathname === '/'
   
   // Pages with hero sections
   const pagesWithHero = ['/', '/about', '/services', '/careers', '/insights']
@@ -87,7 +86,7 @@ export default function Navbar() {
             ))}
             <Link
               to="/#contact"
-              className={`ml-4 px-6 py-2 rounded-md text-sm font-medium transition-colors ${
+              className={`ml-4 px-6 py-2 text-sm font-medium transition-colors ${
                 isOnHero
                   ? 'bg-white text-gray-900 hover:bg-gray-100'
                   : 'bg-brand text-white hover:bg-brand-dark'

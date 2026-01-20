@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Calendar, MapPin, Briefcase, Send } from 'lucide-react'
+import { X, Calendar, MapPin, Briefcase } from 'lucide-react'
 import { JobPosting } from '../types'
 import Button from '../components/Button'
 

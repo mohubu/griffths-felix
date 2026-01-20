@@ -111,22 +111,33 @@ VITE_WEB3FORMS_ACCESS_KEY=your_key
 
 ## 🚀 Deployment
 
-### Vercel (Recommended)
+This project can be deployed to multiple platforms. See detailed guides in `.github/`:
 
-1. Push your code to GitHub
-2. Import the repository in Vercel
-3. Add environment variables
-4. Deploy
+### Quick Deploy Options
 
-The site will automatically deploy on every push to the main branch.
+#### 1. Vercel (Recommended - Fastest)
+- Already configured with `vercel.json`
+- Push to GitHub → Auto-deploys
+- [Deploy to Vercel](https://vercel.com)
 
-### Other Platforms
+#### 2. Render (Simple & Reliable)
+- Free tier with generous limits
+- See `.github/RENDER_DEPLOYMENT.md` for detailed guide
+- [Deploy to Render](https://render.com)
 
-The site can be deployed to any static hosting service:
-- Netlify
-- GitHub Pages
-- AWS S3 + CloudFront
-- Any other static hosting service
+#### 3. GitHub Pages (Free & Simple)
+- Already configured with GitHub Actions
+- See `.github/DEPLOYMENT.md` for setup
+- Auto-deploys on push to `main`
+
+#### 4. Other Platforms
+- **Netlify**: Add `netlify.toml` configuration
+- **AWS S3 + CloudFront**: Manual setup required
+- **Any static hosting**: Build with `npm run build` and upload `dist/` folder
+
+### Multi-Platform Deployment
+
+You can deploy to multiple platforms simultaneously for redundancy. See `.github/DEPLOYMENT_COMPARISON.md` for a detailed comparison.
 
 ## 📄 License
 

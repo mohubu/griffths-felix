@@ -1,8 +1,9 @@
 import { ReactNode, ButtonHTMLAttributes } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, MotionProps } from 'framer-motion'
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+// Exclude animation-related props that conflict with Framer Motion
+type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onAnimationStart' | 'onAnimationEnd' | 'onAnimationIteration'> & {
   variant?: 'primary' | 'secondary' | 'outline'
   to?: string
   children: ReactNode
@@ -41,7 +42,7 @@ export default function Button({
       whileTap={{ scale: 0.98 }}
       className={classes}
       style={style}
-      {...props}
+      {...(props as MotionProps)}
     >
       {children}
     </motion.button>
