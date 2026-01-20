@@ -4,6 +4,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* CSS Variables for Team Section */
+:root {
+  --spacing-lg: 24px;
+  --spacing-xxl: 96px;
+  --color-bg: #FAFAFA;
+  --color-accent: #111827;
+  --color-text: #1A1A1A;
+  --color-text-light: #4A4A4A;
+}
+
 @layer base {
   /* Tailwind-style dotted grid pattern */
   .bg-grid-pattern {
@@ -64,6 +74,260 @@
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* Team Layout Styles - Exact Dimensions */
+.team-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  /* Dimensions and positioning should be applied via inline styles */
+}
+
+/* Team Section Parent Structure */
+.section-team {
+  padding: var(--spacing-xxl, 96px) 0;
+  background-color: var(--color-bg, #FAFAFA);
+  position: relative;
+  z-index: 10;
+}
+
+.padding-global {
+  padding: 0 var(--spacing-lg, 24px);
+}
+
+.container-large {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.padding-section-team {
+  position: relative;
+  padding: var(--spacing-xxl, 96px) 0;
+}
+
+.team_component {
+  width: 100%;
+  max-width: 1506px;
+  margin: 0 auto;
+  position: relative;
+  min-height: 710px; /* 500px height + 210px top offset */
+}
+
+/* Team Featured Card */
+.team-featured-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 32px;
+}
+
+.team-featured-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.team-featured-photo {
+  flex-shrink: 0;
+}
+
+.team-featured-photo img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.team-featured-name-role {
+  flex: 1;
+}
+
+.team-featured-name {
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.team-featured-role {
+  color: #6B7280;
+  font-size: 16px;
+}
+
+.team-featured-bio-section {
+  margin-top: 24px;
+}
+
+.team-featured-bio {
+  color: #374151;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.team-nav-arrows {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid #E5E7EB;
+}
+
+.team-nav-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.team-nav-btn {
+  padding: 8px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #6B7280;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-nav-btn:hover {
+  background-color: #F3F4F6;
+  color: #111827;
+}
+
+.team-featured-linkedin {
+  color: #6B7280;
+  transition: color 0.2s;
+}
+
+.team-featured-linkedin:hover {
+  color: #92d050;
+}
+
+/* Team Grid Wrapper */
+.team-grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-tab-col-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 24px;
+  list-style: none;
+  padding: 0 32px;
+  margin: 0;
+}
+
+.team-tab-item {
+  cursor: pointer;
+}
+
+.item-tab {
+  width: 100%;
+}
+
+.team-tab-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.team-tab-img-wrp {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.team-tab-img-wrp img,
+.image-100 {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.team-tab-name-wrp {
+  flex: 1;
+  min-width: 0;
+}
+
+.team-tab-name-wrp {
+  flex: 1;
+  min-width: 0;
+}
+
+.team-tab-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: #4B5563;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.team-tab-item.active .team-tab-name {
+  color: rgb(0, 0, 0);
+}
+
+.team-tab-role {
+  font-size: 14px;
+  color: #6B7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.team-tab-line-wrp {
+  position: relative;
+  height: 4px;
+  width: 100%;
+}
+
+.progress-bg-line {
+  position: absolute;
+  inset: 0;
+  background-color: #E5E7EB;
+  height: 100%;
+  width: 100%;
+}
+
+.progress-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: #111827;
+  width: 0%;
+}
+
+.team-join-link {
+  margin-top: 32px;
+}
+
+.team-join-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: #92d050;
+  color: white;
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.team-join-link a:hover {
+  background-color: #7ab83a;
 }
 
 /* Respect reduced motion preference */

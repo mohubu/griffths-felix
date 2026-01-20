@@ -8,10 +8,14 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
   const isHomePage = location.pathname === '/'
+  
+  // Pages with hero sections
+  const pagesWithHero = ['/', '/about', '/services', '/careers', '/insights']
+  const hasHero = pagesWithHero.includes(location.pathname)
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+      setScrolled(window.scrollY > 100)
     }
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
@@ -31,22 +35,24 @@ export default function Navbar() {
 
   const isActive = (path: string) => location.pathname === path
 
+  const isOnHero = hasHero && !scrolled
+  
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isHomePage && !scrolled 
+        isOnHero
           ? 'bg-transparent' 
           : scrolled 
-            ? 'bg-white shadow-md' 
-            : 'bg-white/95 backdrop-blur-sm'
+            ? 'bg-white border-b border-gray-200' 
+            : 'bg-white/95 backdrop-blur-sm border-b border-gray-200'
       }`}
     >
       <div className="px-4 sm:px-6 lg:px-8" style={{ maxWidth: '1400px', margin: '0 auto' }}>
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <span className={`text-2xl font-serif lowercase transition-colors ${
-              isHomePage && !scrolled ? 'text-white' : 'text-gray-900'
+            <span className={`text-2xl font-serif lowercase transition-colors font-medium ${
+              isOnHero ? 'text-white' : 'text-gray-900'
             }`}>
               griffiths & felix
             </span>
@@ -60,8 +66,8 @@ export default function Navbar() {
                 to={link.path}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-colors relative ${
                   isActive(link.path)
-                    ? isHomePage && !scrolled ? 'text-white' : 'text-brand'
-                    : isHomePage && !scrolled 
+                    ? isOnHero ? 'text-white' : 'text-brand'
+                    : isOnHero 
                       ? 'text-gray-200 hover:text-white' 
                       : 'text-gray-700 hover:text-brand'
                 }`}
@@ -71,7 +77,7 @@ export default function Navbar() {
                   <motion.div
                     layoutId="navbar-indicator"
                     className={`absolute bottom-0 left-0 right-0 h-0.5 ${
-                      isHomePage && !scrolled ? 'bg-white' : 'bg-brand'
+                      isOnHero ? 'bg-white' : 'bg-brand'
                     }`}
                     initial={false}
                     transition={{ type: 'spring', stiffness: 500, damping: 30 }}
@@ -82,7 +88,7 @@ export default function Navbar() {
             <Link
               to="/#contact"
               className={`ml-4 px-6 py-2 rounded-md text-sm font-medium transition-colors ${
-                isHomePage && !scrolled
+                isOnHero
                   ? 'bg-white text-gray-900 hover:bg-gray-100'
                   : 'bg-brand text-white hover:bg-brand-dark'
               }`}
@@ -95,7 +101,7 @@ export default function Navbar() {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className={`md:hidden p-2 rounded-md focus:outline-none transition-colors ${
-              isHomePage && !scrolled
+              isOnHero
                 ? 'text-white hover:text-gray-200'
                 : 'text-gray-700 hover:text-brand'
             }`}

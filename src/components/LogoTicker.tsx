@@ -9,40 +9,28 @@ interface Logo {
 
 const logos: Logo[] = [
   {
-    src: 'https://framerusercontent.com/images/IeGF92xhSckp0YBDCg9AmH9wGc.png',
-    alt: 'Company Logo 1',
-    width: 435,
-    height: 124,
+    src: '/Bocra.png',
+    alt: 'BOCRA',
+    width: 300,
+    height: 120,
   },
   {
-    src: 'https://framerusercontent.com/images/pPMGSy5oLStps40QyvnKsR7yrc.png',
-    alt: 'Company Logo 2',
-    width: 319,
-    height: 97,
+    src: '/Bofinet.png',
+    alt: 'Bofinet',
+    width: 300,
+    height: 120,
   },
   {
-    src: 'https://framerusercontent.com/images/sMohRzXlhWApQa5ct5VTTuRZfM.png',
-    alt: 'Company Logo 3',
-    width: 475,
-    height: 121,
+    src: '/Giga.png',
+    alt: 'Giga',
+    width: 300,
+    height: 120,
   },
   {
-    src: 'https://framerusercontent.com/images/7ABai7md9KZKwEPpDqBLKjI8s1c.png',
-    alt: 'Company Logo 4',
-    width: 401,
-    height: 100,
-  },
-  {
-    src: 'https://framerusercontent.com/images/ujcHNhhNuOug9h60lA5h9YyK3IE.png',
-    alt: 'Company Logo 5',
-    width: 436,
-    height: 115,
-  },
-  {
-    src: 'https://framerusercontent.com/images/6jeyowayABjn4vl9a1HBvuzvRck.png',
-    alt: 'Company Logo 6',
-    width: 451,
-    height: 92,
+    src: '/Uasf.png',
+    alt: 'UASF',
+    width: 300,
+    height: 120,
   },
 ]
 
@@ -66,7 +54,7 @@ export default function LogoTicker() {
   return (
     <div className="w-full flex justify-center">
       <section
-        className="h-24 flex items-center overflow-hidden"
+        className="h-32 flex items-center overflow-hidden"
         style={{
           maxWidth: '1400px',
           width: '100%',
@@ -84,7 +72,7 @@ export default function LogoTicker() {
       >
         {logos.map((logo, index) => (
           <li key={index} className="flex-shrink-0">
-            <div className="relative" style={{ width: '150px', height: '60px' }}>
+            <div className="relative" style={{ width: '300px', height: '120px' }}>
               <img
                 src={logo.src}
                 alt={logo.alt}
@@ -92,6 +80,7 @@ export default function LogoTicker() {
                 height={logo.height}
                 className="w-full h-full object-contain"
                 style={{ opacity: 0.7 }}
+                loading="lazy"
               />
             </div>
           </li>

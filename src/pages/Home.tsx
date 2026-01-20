@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, lazy, Suspense } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
 import Hero from '../components/Hero'
 import Button from '../components/Button'
-import WorldMap from '../components/ui/world-map'
-import BackgroundBoxesDemo from '../components/ui/background-boxes-demo'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { animateCounter } from '../utils/counter'
+
+// Lazy load heavy components
+const WorldMap = lazy(() => import('../components/ui/world-map'))
+const BackgroundBoxesDemo = lazy(() => import('../components/ui/background-boxes-demo'))
 import {
   BarChart3,
   Users,
@@ -271,25 +273,13 @@ export default function Home() {
                 transition={{ delay: 0.3 }}
                 className="vision-image-placeholder relative"
               >
-                <div className="aspect-video bg-gradient-to-br from-brand/20 to-brand/10 flex items-center justify-center">
-                  <div className="text-center p-8">
-                    <div className="w-24 h-24 bg-brand/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <svg
-                        className="w-12 h-12 text-brand"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-                        />
-                      </svg>
-                    </div>
-                    <p className="text-sm text-gray-500">Vision Image Placeholder</p>
-                  </div>
+                <div className="aspect-video bg-gradient-to-br from-brand/20 to-brand/10 flex items-center justify-center overflow-hidden">
+                  <img 
+                    src="/Company vision image.png" 
+                    alt="Company Vision"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
                 </div>
               </motion.div>
             </div>
@@ -327,7 +317,38 @@ export default function Home() {
             margin: '0 auto',
           } as React.CSSProperties}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Header Section */}
+          <div className="mb-12" style={{ width: '60%' }}>
+            {/* Tag */}
+            <div className="mb-6">
+              <div className="tag-line-wrp flex items-center space-x-3" style={{ marginBottom: '48px' }}>
+                <span className="tag-square w-3 h-3 bg-brand"></span>
+                <span className="text-sm font-semibold text-gray-600 uppercase tracking-wider">
+                  Our track record
+                </span>
+              </div>
+            </div>
+            {/* Heading */}
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="heading-style-h3 text-3xl md:text-4xl lg:text-5xl font-serif font-medium text-gray-900 leading-tight mb-4"
+            >
+              Trusted by thousands of creators worldwide
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-base text-gray-600 leading-relaxed"
+            >
+              Our commitment to excellence is reflected in the numbers that define our impact and the diverse talent that drives our success.
+            </motion.p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" style={{ marginTop: '100px' }}>
             {stats.map((stat, index) => (
               <motion.div
                 key={index}
@@ -335,17 +356,20 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="text-center"
+                className="text-left"
+                style={{
+                  borderWidth: '0px 0px 0px 1px',
+                  borderColor: 'rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(227, 228, 229, 1)',
+                  borderStyle: 'none none none solid',
+                  paddingLeft: '48px',
+                }}
               >
-                <div className="text-4xl md:text-5xl font-bold text-brand mb-2">
-                  <span data-counter data-target={stat.value} data-suffix={stat.suffix}>
+                <div className="text-4xl md:text-5xl font-bold text-brand mb-2 text-left">
+                  <span data-counter data-target={stat.value} data-suffix={stat.suffix} style={{ fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif', fontWeight: 500 }}>
                     0{stat.suffix}
                   </span>
                 </div>
-                <div className="text-lg font-semibold text-gray-900 mb-1">{stat.label}</div>
-                {stat.sublabel && (
-                  <div className="text-sm text-gray-600">{stat.sublabel}</div>
-                )}
+                <div className="text-lg font-medium text-gray-400 mb-1 text-left">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -396,7 +420,13 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="heading-style-h3 text-3xl md:text-4xl lg:text-5xl font-serif font-medium text-gray-900 leading-tight mb-4">What We Do</h2>
+            <div className="tag-line-wrp flex items-center justify-center space-x-3 mb-12">
+              <span className="tag-square w-3 h-3 bg-brand"></span>
+              <span className="text-sm font-semibold text-gray-600 uppercase tracking-wider">
+                Services
+              </span>
+            </div>
+            <h2 className="heading-style-h3 text-4xl md:text-5xl lg:text-6xl xl:text-5xl font-serif font-medium text-gray-900 leading-tight mb-12">What We Do To Help Your Business Succeed</h2>
           </motion.div>
 
           {/* Bento Grid Layout */}
@@ -436,10 +466,11 @@ export default function Home() {
                   {/* Image/Icon Space - Right Side */}
                   <div className="flex-shrink-0" style={{ width: '300px', height: '100%' }}>
                     <img 
-                      src="/services/research-advisory.jpg" 
+                      src="/Reaseach bento.png" 
                       alt="Research & Advisory in TMT Industry"
-                      className="rounded-2xl object-cover"
-                      style={{ width: '100%', height: '100%' }}
+                      className="object-cover"
+                      style={{ width: '100%', height: '100%', borderRadius: '0px' }}
+                      loading="lazy"
                     />
                   </div>
                 </div>
@@ -469,15 +500,19 @@ export default function Home() {
                     backgroundColor: '#f9fafb',
                   }}
                 >
-                  {/* Image/Icon Space */}
+                  {/* Image Space */}
                   <div className="flex-1 flex items-center justify-center mb-6">
-                    <div className="w-28 h-28 bg-brand/10 rounded-2xl flex items-center justify-center">
-                      <Users className="w-14 h-14 text-brand" />
-                    </div>
+                    <img 
+                      src="/Market bento.png" 
+                      alt="Market Research Services"
+                      className="object-cover"
+                      style={{ width: '100%', height: '100%', maxHeight: '200px', borderRadius: '0px' }}
+                      loading="lazy"
+                    />
                   </div>
                   
                   {/* Text Content */}
-                  <div className="text-center">
+                  <div className="text-left">
                     <h3 className="text-xl font-semibold text-gray-900 mb-3">{services[1].title}</h3>
                     <p className="text-gray-600 text-sm">{services[1].description}</p>
                   </div>
@@ -508,11 +543,15 @@ export default function Home() {
                     backgroundColor: '#f9fafb',
                   }}
                 >
-                  {/* Image/Icon Space */}
+                  {/* Image Space */}
                   <div className="flex-1 flex items-center justify-center mb-6">
-                    <div className="w-28 h-28 bg-brand/10 rounded-2xl flex items-center justify-center">
-                      <Briefcase className="w-14 h-14 text-brand" />
-                    </div>
+                    <img 
+                      src="/Project bento.png" 
+                      alt="Project Management"
+                      className="object-cover"
+                      style={{ width: '100%', height: '100%', maxHeight: '200px', borderRadius: '0px' }}
+                      loading="lazy"
+                    />
                   </div>
                   
                   {/* Text Content */}
@@ -548,16 +587,20 @@ export default function Home() {
                   }}
                 >
                   {/* Text Content - Left Side */}
-                  <div className="flex-1 flex flex-col justify-center">
+                  <div className="flex-1 flex flex-col justify-end items-start h-full">
                     <h3 className="text-2xl font-semibold text-gray-900 mb-3">{services[3].title}</h3>
                     <p className="text-gray-600 text-base">{services[3].description}</p>
                   </div>
                   
-                  {/* Image/Icon Space - Right Side */}
-                  <div className="flex-shrink-0">
-                    <div className="w-40 bg-brand/10 rounded-2xl flex items-center justify-center" style={{ height: '100%' }}>
-                      <TrendingUp className="w-20 h-20 text-brand" />
-                    </div>
+                  {/* Image Space - Right Side */}
+                  <div className="flex-shrink-0" style={{ width: '300px', height: '100%' }}>
+                    <img 
+                      src="/statistical bento.png" 
+                      alt="Specialised Statistical Services"
+                      className="object-cover"
+                      style={{ width: '100%', height: '100%', borderRadius: '0px' }}
+                      loading="lazy"
+                    />
                   </div>
                 </div>
               </div>
@@ -656,36 +699,38 @@ export default function Home() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="max-w-5xl mx-auto"
+            className="max-w-5xl mx-auto px-4 md:px-0"
           >
-            <WorldMap
-              dots={[
-                {
-                  start: { lat: -24.6282, lng: 25.9231 }, // Botswana (Gaborone)
-                  end: { lat: -15.4167, lng: 28.2833 }, // Zambia (Lusaka)
-                },
-                {
-                  start: { lat: -24.6282, lng: 25.9231 }, // Botswana (Gaborone)
-                  end: { lat: -1.2921, lng: 36.8219 }, // Kenya (Nairobi)
-                },
-                {
-                  start: { lat: -1.2921, lng: 36.8219 }, // Kenya (Nairobi)
-                  end: { lat: 9.0765, lng: 7.3986 }, // Nigeria (Abuja)
-                },
-                {
-                  start: { lat: 9.0765, lng: 7.3986 }, // Nigeria (Abuja)
-                  end: { lat: 51.5074, lng: -0.1278 }, // UK (London)
-                },
-                {
-                  start: { lat: 51.5074, lng: -0.1278 }, // UK (London)
-                  end: { lat: 38.9072, lng: -77.0369 }, // USA (Washington DC)
-                },
-                {
-                  start: { lat: -24.6282, lng: 25.9231 }, // Botswana (Gaborone)
-                  end: { lat: 51.5074, lng: -0.1278 }, // UK (London)
-                },
-              ]}
-            />
+            <Suspense fallback={<div className="h-[400px] flex items-center justify-center"><div className="text-gray-400">Loading map...</div></div>}>
+              <WorldMap
+                dots={[
+                  {
+                    start: { lat: -24.6282, lng: 25.9231 }, // Botswana (Gaborone)
+                    end: { lat: -15.4167, lng: 28.2833 }, // Zambia (Lusaka)
+                  },
+                  {
+                    start: { lat: -24.6282, lng: 25.9231 }, // Botswana (Gaborone)
+                    end: { lat: -1.2921, lng: 36.8219 }, // Kenya (Nairobi)
+                  },
+                  {
+                    start: { lat: -1.2921, lng: 36.8219 }, // Kenya (Nairobi)
+                    end: { lat: 9.0765, lng: 7.3986 }, // Nigeria (Abuja)
+                  },
+                  {
+                    start: { lat: 9.0765, lng: 7.3986 }, // Nigeria (Abuja)
+                    end: { lat: 51.5074, lng: -0.1278 }, // UK (London)
+                  },
+                  {
+                    start: { lat: 51.5074, lng: -0.1278 }, // UK (London)
+                    end: { lat: 38.9072, lng: -77.0369 }, // USA (Washington DC)
+                  },
+                  {
+                    start: { lat: -24.6282, lng: 25.9231 }, // Botswana (Gaborone)
+                    end: { lat: 51.5074, lng: -0.1278 }, // UK (London)
+                  },
+                ]}
+              />
+            </Suspense>
           </motion.div>
         </div>
       </section>
@@ -702,7 +747,9 @@ export default function Home() {
           paddingRight: '0px',
           paddingBottom: '200px',
         }}>
-          <BackgroundBoxesDemo />
+          <Suspense fallback={<div className="h-[200px] flex items-center justify-center"><div className="text-gray-400">Loading...</div></div>}>
+            <BackgroundBoxesDemo />
+          </Suspense>
         </div>
       </section>
     </>
