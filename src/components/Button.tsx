@@ -1,14 +1,17 @@
 import { ReactNode, ButtonHTMLAttributes } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, MotionProps } from 'framer-motion'
+import { motion, HTMLMotionProps } from 'framer-motion'
 
-// Exclude animation-related props that conflict with Framer Motion
-type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onAnimationStart' | 'onAnimationEnd' | 'onAnimationIteration'> & {
+type ButtonProps = {
   variant?: 'primary' | 'secondary' | 'outline'
   to?: string
   children: ReactNode
+  className?: string
   style?: React.CSSProperties
-}
+  onClick?: () => void
+  disabled?: boolean
+  type?: 'button' | 'submit' | 'reset'
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'type' | 'disabled' | 'className' | 'style' | 'onAnimationStart' | 'onAnimationEnd' | 'onAnimationIteration' | 'onDragStart' | 'onDrag' | 'onDragEnd'>
 
 export default function Button({
   variant = 'primary',
@@ -16,7 +19,9 @@ export default function Button({
   children,
   className = '',
   style,
-  ...props
+  onClick,
+  disabled,
+  type = 'button',
 }: ButtonProps) {
   const baseStyles = 'px-6 py-3 rounded-md font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2'
   
@@ -36,14 +41,18 @@ export default function Button({
     )
   }
 
+  const motionProps: HTMLMotionProps<'button'> = {
+    whileHover: { scale: 1.02 },
+    whileTap: { scale: 0.98 },
+    className: classes,
+    style,
+    onClick,
+    disabled,
+    type,
+  }
+
   return (
-    <motion.button
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      className={classes}
-      style={style}
-      {...(props as MotionProps)}
-    >
+    <motion.button {...motionProps}>
       {children}
     </motion.button>
   )
