@@ -76,6 +76,11 @@
   }
 }
 
+/* Heading Style H3 */
+.heading-style-h3 {
+  font-size: 36px !important;
+}
+
 /* Team Layout Styles - Exact Dimensions */
 .team-layout {
   display: grid;

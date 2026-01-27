@@ -25,7 +25,7 @@ export default function Footer() {
         {/* CTA Section */}
         <div className="mb-16">
           <p className="text-sm font-semibold text-white/80 uppercase tracking-wider mb-4">GET STARTED</p>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-medium text-white leading-tight mb-6">
+          <h2 className="text-4xl md:text-4xl lg:text-5xl font-serif font-medium text-white leading-tight mb-6">
             Changing the world,<br />one day at a time.
           </h2>
           <p className="text-gray-200 leading-relaxed max-w-2xl mb-8" style={{ fontSize: '16px' }}>
@@ -34,7 +34,7 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
               to="/about"
-              className="px-8 py-4 bg-white text-gray-900 text-base font-medium hover:bg-gray-100 transition-all duration-200 inline-block"
+              className="px-8 py-4 bg-white text-gray-900 text-base font-medium hover:bg-gray-100 transition-all duration-200 inline-block text-center"
             >
               Get in touch
             </Link>
@@ -90,8 +90,8 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="flex items-center gap-4">
-              <h3 className="text-white font-semibold font-serif" style={{ fontSize: '20px' }}>griffiths & felix</h3>
+            <div className="flex flex-col items-center gap-4">
+              <h3 className="text-white font-medium font-serif" style={{ fontSize: '32px' }}>griffiths & felix</h3>
               <p className="text-sm text-gray-300">
                 {new Date().getFullYear()}. All Rights Reserved
               </p>

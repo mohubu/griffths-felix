@@ -90,7 +90,10 @@ function IndustriesAccordion() {
               Industries
             </span>
           </div>
-          <h2 className="heading-style-h3 text-3xl md:text-4xl lg:text-5xl font-serif font-medium text-gray-900 leading-tight mb-12">
+          <h2 
+            className="heading-style-h3 text-3xl md:text-4xl lg:text-5xl font-serif font-medium text-gray-900 leading-tight mb-12"
+            style={{ fontSize: '36px' }}
+          >
             Built for the real world.<br />Across every industry.
           </h2>
 
@@ -256,7 +259,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="vision-text text-lg md:text-xl text-gray-700 leading-relaxed"
+                className="vision-text text-[14px] md:text-xl text-gray-700 leading-relaxed"
               >
                 At Griffiths & Felix, we help businesses and organizations navigate complex challenges
                 with precision, expertise, and innovation. With a team of seasoned professionals, we
@@ -318,7 +321,7 @@ export default function Home() {
           } as React.CSSProperties}
         >
           {/* Header Section */}
-          <div className="mb-12" style={{ width: '60%' }}>
+          <div className="mb-12" style={{ width: '100%' }}>
             {/* Tag */}
             <div className="mb-6">
               <div className="tag-line-wrp flex items-center space-x-3" style={{ marginBottom: '48px' }}>
@@ -333,7 +336,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="heading-style-h3 text-3xl md:text-4xl lg:text-5xl font-serif font-medium text-gray-900 leading-tight mb-4"
+              className="heading-style-h3 text-4xl md:text-4xl lg:text-5xl font-serif font-medium text-gray-900 leading-tight mb-4"
             >
               Trusted by thousands of creators worldwide
             </motion.h2>
@@ -356,20 +359,14 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="text-left"
-                style={{
-                  borderWidth: '0px 0px 0px 1px',
-                  borderColor: 'rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgba(227, 228, 229, 1)',
-                  borderStyle: 'none none none solid',
-                  paddingLeft: '48px',
-                }}
+                className="text-center sm:text-left border-b border-[rgb(227,228,229)] sm:border-b-0 sm:border-l pb-8 sm:pb-0 sm:pl-12"
               >
-                <div className="text-4xl md:text-5xl font-bold text-brand mb-2 text-left">
+                <div className="text-4xl md:text-5xl font-bold text-brand mb-2 text-center sm:text-left">
                   <span data-counter data-target={stat.value} data-suffix={stat.suffix} style={{ fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif', fontWeight: 500 }}>
                     0{stat.suffix}
                   </span>
                 </div>
-                <div className="text-lg font-medium text-gray-400 mb-1 text-left">{stat.label}</div>
+                <div className="text-lg font-medium text-gray-400 mb-1 text-center sm:text-left">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -445,7 +442,7 @@ export default function Home() {
                 
                 {/* Content - Horizontal Layout */}
                 <div 
-                  className="relative h-full flex flex-row items-center px-8 gap-8" 
+                  className="relative h-full flex flex-col items-center px-8 gap-8" 
                   style={{ 
                     height: '400px', 
                     paddingTop: '32px', 
@@ -464,7 +461,7 @@ export default function Home() {
                   </div>
                   
                   {/* Image/Icon Space - Right Side */}
-                  <div className="flex-shrink-0" style={{ width: '300px', height: '100%' }}>
+                  <div className="flex-shrink-0" style={{ width: '100%', height: '100%' }}>
                     <img 
                       src="/Reaseach bento.png" 
                       alt="Research & Advisory in TMT Industry"
@@ -534,7 +531,7 @@ export default function Home() {
                 
                 {/* Content */}
                 <div 
-                  className="relative h-full flex flex-col p-8"
+                  className="relative h-full flex flex-col px-6 py-8"
                   style={{
                     borderWidth: '0px',
                     borderColor: 'rgba(0, 0, 0, 0)',
@@ -577,7 +574,7 @@ export default function Home() {
                 
                 {/* Content - Horizontal Layout */}
                 <div 
-                  className="relative h-full flex flex-row items-center p-8 gap-8"
+                  className="relative h-full flex flex-col items-center p-8 gap-8"
                   style={{
                     borderWidth: '0px',
                     borderColor: 'rgba(0, 0, 0, 0)',
@@ -667,15 +664,13 @@ export default function Home() {
 
       {/* Global Network Section */}
       <section className="bg-white">
-        <div style={{ 
-          maxWidth: '1400px', 
-          width: '1400px',
-          margin: '0 auto',
-          borderLeft: '0.5px solid rgba(0, 0, 0, 0.1)',
-          borderRight: '0.5px solid rgba(0, 0, 0, 0.1)',
-          paddingTop: '200px',
-          paddingBottom: '200px',
-        }}>
+        <div 
+          className="max-w-[1400px] w-full mx-auto px-4 md:px-8 lg:px-0 pt-20 md:pt-32 lg:pt-[200px] pb-20 md:pb-32 lg:pb-[200px]"
+          style={{ 
+            borderLeft: '0.5px solid rgba(0, 0, 0, 0.1)',
+            borderRight: '0.5px solid rgba(0, 0, 0, 0.1)',
+          }}
+        >
           <div className="text-center mb-12">
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -685,7 +680,7 @@ export default function Home() {
               style={{
                 paddingBottom: '24px',
                 fontFamily: '"Instrument Serif"',
-                fontSize: '52px',
+                fontSize: '36px',
                 lineHeight: '120%'
               }}
             >
@@ -699,7 +694,7 @@ export default function Home() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="max-w-5xl mx-auto px-4 md:px-0"
+            className="max-w-5xl mx-auto px-4 md:px-0 w-full"
           >
             <Suspense fallback={<div className="h-[400px] flex items-center justify-center"><div className="text-gray-400">Loading map...</div></div>}>
               <WorldMap
