@@ -2,7 +2,6 @@ import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
 import ServiceCardDark from '../components/ServiceCardDark'
 import Button from '../components/Button'
-import { getBackgroundImageUrl } from '../utils/cdn'
 import {
   BarChart3,
   Users,

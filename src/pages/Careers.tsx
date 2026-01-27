@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, Calendar, MapPin, Briefcase, Users, Shield, Globe, TrendingUp } from 'lucide-react'
 import { JobPosting } from '../types'
 import Button from '../components/Button'
-import { getBackgroundImageUrl } from '../utils/cdn'
 
 // Mock data - in production, this would come from CMS
 const mockJobs: JobPosting[] = []

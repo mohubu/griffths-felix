@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { MapPin, Target, TrendingUp, Shield } from 'lucide-react'
 import { TextGenerateEffect } from '../components/ui/text-generate-effect'
-import { getBackgroundImageUrl } from '../utils/cdn'
 
 interface TeamMemberData {
   id: string

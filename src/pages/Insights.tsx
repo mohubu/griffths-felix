@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
 import InsightCard from '../components/InsightCard'
 import { MarketInsight } from '../types'
-import { getBackgroundImageUrl } from '../utils/cdn'
 
 // Mock data - in production, this would come from CMS
 const mockInsights: MarketInsight[] = []

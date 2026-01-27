@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { Facebook, Linkedin, Twitter } from 'lucide-react'
-import { getBackgroundImageUrl } from '../utils/cdn'
 
 export default function Footer() {
   return (
