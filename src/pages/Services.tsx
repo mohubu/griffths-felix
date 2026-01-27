@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
-import ServiceAccordion from '../components/ServiceAccordion'
+import ServiceCardDark from '../components/ServiceCardDark'
 import Button from '../components/Button'
 import {
   BarChart3,
@@ -9,6 +9,12 @@ import {
   TrendingUp,
   Award,
   CheckCircle,
+  FileText,
+  Target,
+  TrendingDown,
+  Network,
+  Shield,
+  Lightbulb,
 } from 'lucide-react'
 
 export default function Services() {
@@ -177,79 +183,90 @@ export default function Services() {
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="text-gray-200 leading-relaxed max-w-2xl mx-auto"
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-gray-200 leading-relaxed max-w-2xl mx-auto mt-4"
               style={{ fontSize: '16px' }}
             >
-              Comprehensive consulting solutions for technology, media, and telecom
+              We are a firm of business strategists, market researchers, economists, statisticians,
+              communication/IT engineers and project managers. Our stronghold has been in technology,
+              media and telecom (TMT) sector and we have recently built capacity to venture into other sectors.
             </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="mt-6 flex flex-wrap gap-4 justify-center"
+            >
+              <div className="flex items-center space-x-2 px-4 py-2 bg-brand/20 rounded-lg border border-brand/30">
+                <Award className="w-5 h-5 text-brand" />
+                <span className="text-sm font-semibold text-gray-200">PPADB Recognised</span>
+              </div>
+              <div className="flex items-center space-x-2 px-4 py-2 bg-brand/20 rounded-lg border border-brand/30">
+                <CheckCircle className="w-5 h-5 text-brand" />
+                <span className="text-sm font-semibold text-gray-200">Prince2 Certified</span>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Introduction */}
-      <section className="py-12 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-lg text-gray-700 leading-relaxed"
-          >
-            We are a firm of business strategists, market researchers, economists, statisticians,
-            communication/IT engineers and project managers. Our stronghold has been in technology,
-            media and telecom (TMT) sector and we have recently built capacity to venture into other sectors.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="mt-6 flex flex-wrap gap-4"
-          >
-            <div className="flex items-center space-x-2 px-4 py-2 bg-brand/10 rounded-lg">
-              <Award className="w-5 h-5 text-brand" />
-              <span className="text-sm font-semibold text-gray-700">PPADB Recognised</span>
-            </div>
-            <div className="flex items-center space-x-2 px-4 py-2 bg-brand/10 rounded-lg">
-              <CheckCircle className="w-5 h-5 text-brand" />
-              <span className="text-sm font-semibold text-gray-700">Prince2 Certified</span>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      {/* Services Cards */}
+      <section className="bg-[#121212]" style={{ backgroundColor: 'rgba(11, 15, 3, 1)' }}>
+        <ServiceCardDark
+          title="Research and Advisory\nin TMT Industry"
+          description="Comprehensive research and strategic advisory services tailored for the Technology, Media, and Telecommunications sector. We help organizations navigate complex regulatory environments, optimize operations, and drive growth."
+          focus="Strategic insights and\nregulatory expertise"
+          format="Consulting services\nand advisory"
+          services={tmtServices.map((service, index) => ({
+            ...service,
+            icon: [BarChart3, FileText, Shield, Network, Shield, TrendingUp, FileText, Network, Target, Network][index] || BarChart3,
+          }))}
+          whyItMatters="The TMT sector is rapidly evolving with new technologies, regulations, and market dynamics. Our expertise helps you stay ahead of the curve, ensuring compliance while maximizing opportunities for growth and innovation."
+          icon={BarChart3}
+          gradientColor="rgb(146, 208, 80)"
+        />
 
-      {/* Services Accordions */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <ServiceAccordion
-            id="tmt"
-            title="Research and Advisory in TMT Industry"
-            services={tmtServices}
-            icon={BarChart3}
-          />
+        <ServiceCardDark
+          title="Market Research\nServices"
+          description="Data-driven market research solutions that provide deep insights into consumer behavior, market trends, and competitive landscapes. We turn research into actionable strategies."
+          focus="Consumer insights and\nmarket intelligence"
+          format="Research studies and\nanalysis reports"
+          services={marketResearchServices.map((service, index) => ({
+            ...service,
+            icon: [Users, Users, Target, TrendingUp, TrendingDown, Users, BarChart3, FileText][index] || Users,
+          }))}
+          whyItMatters="Understanding your market and customers is fundamental to business success. Our research methodologies provide the clarity and confidence needed to make informed decisions that drive real business outcomes."
+          icon={Users}
+          gradientColor="rgb(99, 102, 241)"
+        />
 
-          <ServiceAccordion
-            id="market-research"
-            title="Market Research Services"
-            services={marketResearchServices}
-            icon={Users}
-          />
+        <ServiceCardDark
+          title="Project Management"
+          description="PPADB recognized and Prince2 certified project management services. We deliver projects on time, within budget, and to the highest quality standards across infrastructure and digital initiatives."
+          focus="Deliver projects on time\nand within budget"
+          format="Project management\nand monitoring"
+          services={projectManagementServices.map((service) => ({
+            ...service,
+            icon: Briefcase,
+          }))}
+          whyItMatters="Effective project management is the difference between success and failure. With over 15 short-term projects and numerous long-term projects completed in 5 years, we bring proven methodologies and real-world experience to ensure your projects deliver value."
+          icon={Briefcase}
+          gradientColor="rgb(168, 85, 247)"
+        />
 
-          <ServiceAccordion
-            id="project-management"
-            title="Project Management"
-            services={projectManagementServices}
-            icon={Briefcase}
-          />
-
-          <ServiceAccordion
-            id="statistical"
-            title="Specialised Statistical Services"
-            services={statisticalServices}
-            icon={TrendingUp}
-          />
-        </div>
+        <ServiceCardDark
+          title="Specialised Statistical\nServices"
+          description="Advanced statistical analysis and forecasting services that transform data into strategic insights. From sampling design to queuing optimization, we help you make data-driven decisions."
+          focus="Data-driven insights\nand optimization"
+          format="Statistical analysis\nand forecasting"
+          services={statisticalServices.map((service, index) => ({
+            ...service,
+            icon: [TrendingUp, Target, Lightbulb][index] || TrendingUp,
+          }))}
+          whyItMatters="In today's data-driven world, statistical expertise is essential for making informed decisions. Our scientific approach combined with expert judgment helps you forecast trends, optimize operations, and minimize inefficiencies—turning data into competitive advantage."
+          icon={TrendingUp}
+          gradientColor="rgb(34, 197, 94)"
+        />
       </section>
 
       {/* CTA Section */}

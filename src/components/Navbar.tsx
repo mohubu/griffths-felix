@@ -37,20 +37,46 @@ export default function Navbar() {
   const isOnHero = hasHero && !scrolled
   
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isOnHero
-          ? 'bg-transparent' 
-          : scrolled 
-            ? 'bg-white border-b border-gray-200' 
-            : 'bg-white/95 backdrop-blur-sm border-b border-gray-200'
-      }`}
-    >
-      <div className="px-4 sm:px-6 lg:px-8" style={{ maxWidth: '1400px', margin: '0 auto' }}>
-        <div className="flex items-center justify-between h-16 md:h-20">
+    <>
+      <style>{`
+        @media (max-width: 767px) {
+          .mobile-menu-btn {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            position: relative !important;
+          }
+          .navbar-container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+          }
+        }
+        @media (min-width: 768px) {
+          .mobile-menu-btn {
+            display: none !important;
+          }
+          .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+          }
+        }
+      `}</style>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isOnHero
+            ? 'bg-transparent' 
+            : scrolled 
+              ? 'bg-white border-b border-gray-200' 
+              : 'bg-white/95 backdrop-blur-sm border-b border-gray-200'
+        }`}
+      >
+      <div className="navbar-container w-full px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 md:h-20 w-full gap-2 md:gap-4 min-w-0">
           {/* Logo */}
-          <Link to="/" className="flex items-center">
-            <span className={`text-2xl font-serif lowercase transition-colors font-medium ${
+          <Link to="/" className="flex items-center min-w-0 flex-1 md:flex-none">
+            <span className={`text-xl md:text-2xl font-serif lowercase transition-colors font-medium truncate ${
               isOnHero ? 'text-white' : 'text-gray-900'
             }`}>
               griffiths & felix
@@ -58,7 +84,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden md:flex items-center space-x-1 flex-shrink-0">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -96,17 +122,19 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Button - Always visible on mobile */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className={`md:hidden p-2 rounded-md focus:outline-none transition-colors ${
-              isOnHero
-                ? 'text-white hover:text-gray-200'
-                : 'text-gray-700 hover:text-brand'
-            }`}
+            className="mobile-menu-btn flex items-center justify-center p-2.5 rounded-md focus:outline-none transition-all relative z-[60] flex-shrink-0"
+            style={{
+              backgroundColor: isOnHero ? 'rgba(0, 0, 0, 0.5)' : 'rgba(243, 244, 246, 1)',
+              color: isOnHero ? '#ffffff' : '#374151',
+              minWidth: '44px',
+              minHeight: '44px',
+            }}
             aria-label="Toggle menu"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {isOpen ? <X size={24} strokeWidth={2.5} /> : <Menu size={24} strokeWidth={2.5} />}
           </button>
         </div>
       </div>
@@ -145,5 +173,6 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </nav>
+    </>
   )
 }
