@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { MapPin, Target, TrendingUp, Shield } from 'lucide-react'
 import { TextGenerateEffect } from '../components/ui/text-generate-effect'
+import { getBackgroundImageUrl } from '../utils/cdn'
 
 interface TeamMemberData {
   id: string
@@ -299,7 +300,7 @@ export default function About() {
       <section 
         className="relative flex min-h-[70vh] w-full flex-col items-center justify-center overflow-hidden pt-20" 
         style={{ 
-          backgroundImage: 'url(/About%20hero.png)',
+          backgroundImage: 'url(https://res.cloudinary.com/dfbhe27z4/image/upload/v1769500874/About_hero_jltpa8.png)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -401,14 +402,15 @@ export default function About() {
                   words={`Griffiths & Felix is a consulting and advisory firm founded by Noble Katse in March 2021 with a purpose to facilitate our partners and clients to change the world, one day at a time. Griffiths is Felix's dad and Felix is Noble's dad. Griffiths & Felix is founded on inspiration drawn from Noble's forebears who embraced strong values of commitment, consistency and credibility all anchored on self-discipline and respect for people.`}
                   className="font-sans font-normal text-gray-900"
                   filter={true}
-                  duration={0.5}
+                  duration={0.2}
                 />
                 <div style={{ marginTop: '24px' }}>
                   <TextGenerateEffect
                     words={`Griffiths & Felix are domiciled in Gaborone, Botswana and belong to a network of collaborators in Zambia, Kenya, Nigeria, UK and USA, with intent to expand the network to South Africa.`}
                     className="font-sans font-normal text-gray-900"
                     filter={true}
-                    duration={0.5}
+                    duration={0.2}
+                    startDelay={4.2}
                   />
                 </div>
               </div>
@@ -426,7 +428,14 @@ export default function About() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Presence</h2>
+            <h2 
+              className="text-gray-900 mb-4"
+              style={{
+                fontFamily: '"Instrument Serif"',
+                fontSize: '48px',
+                fontWeight: 400
+              }}
+            >Our Presence</h2>
             <div className="flex items-center justify-center space-x-2 text-gray-600 mb-8">
               <MapPin className="w-5 h-5 text-brand" />
               <p className="text-lg">Gaborone, Botswana</p>
@@ -441,15 +450,32 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-white" style={{ paddingTop: '0px', paddingBottom: '0px' }}>
+        <div 
+          className="mx-auto px-4 sm:px-6 lg:px-8"
+          style={{ 
+            maxWidth: '1400px',
+            borderLeft: '0.5px solid rgba(0, 0, 0, 0.1)',
+            borderRight: '0.5px solid rgba(0, 0, 0, 0.1)',
+            height: 'fit-content',
+            paddingTop: '100px',
+            paddingBottom: '100px',
+          }}
+        >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Values</h2>
+            <h2 
+              className="text-gray-900 mb-4"
+              style={{
+                fontFamily: '"Instrument Serif"',
+                fontSize: '48px',
+                fontWeight: 400
+              }}
+            >Our Values</h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Our values guide everything we do and shape how we work with our clients and partners.
             </p>
@@ -463,7 +489,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-gray-50 p-8 rounded-lg text-center"
+                className="bg-gray-50 p-8 rounded-none text-center"
               >
                 <value.icon className="w-12 h-12 text-brand mx-auto mb-4" />
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">{value.title}</h3>

@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
 import ServiceCardDark from '../components/ServiceCardDark'
 import Button from '../components/Button'
+import { getBackgroundImageUrl } from '../utils/cdn'
 import {
   BarChart3,
   Users,
@@ -156,7 +157,7 @@ export default function Services() {
         <div className="absolute inset-0 z-0 flex items-center justify-center">
           <div
             style={{
-              backgroundImage: 'url(/Hero%20background.png)',
+              backgroundImage: 'url(https://res.cloudinary.com/dfbhe27z4/image/upload/v1769501016/Hero_background_umzqw2.png)',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',

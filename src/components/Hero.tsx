@@ -11,7 +11,7 @@ export default function Hero() {
       >
         <div
           style={{
-            backgroundImage: 'url(/Hero%20background.png)',
+            backgroundImage: 'url(https://res.cloudinary.com/dfbhe27z4/image/upload/v1769501016/Hero_background_umzqw2.png)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
@@ -58,18 +58,12 @@ export default function Hero() {
               Established in 2021, we are a consulting firm helping partners change the world through expert solutions in technology, media, and telecom.
             </p>
             <div className="h-8"></div>
-            <div className="flex justify-center gap-4">
+            <div className="flex justify-center gap-4 flex-wrap">
               <Link
                 to="/about"
                 className="px-6 sm:px-8 py-3 sm:py-4 bg-white text-gray-900 text-sm sm:text-base font-medium hover:bg-gray-100 transition-all duration-200 inline-block"
               >
                 Get in touch
-              </Link>
-              <Link
-                to="/services"
-                className="px-6 sm:px-8 py-3 sm:py-4 bg-transparent border border-white text-white text-sm sm:text-base font-medium hover:bg-white/10 transition-all duration-200 inline-block"
-              >
-                View use cases
               </Link>
             </div>
           </motion.div>

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Calendar, MapPin, Briefcase } from 'lucide-react'
+import { X, Calendar, MapPin, Briefcase, Users, Shield, Globe, TrendingUp } from 'lucide-react'
 import { JobPosting } from '../types'
 import Button from '../components/Button'
+import { getBackgroundImageUrl } from '../utils/cdn'
 
 // Mock data - in production, this would come from CMS
 const mockJobs: JobPosting[] = []
@@ -12,18 +13,22 @@ const whyJoinUs = [
   {
     title: 'Youth-Focused Culture',
     description: '70% of our staff are youth with modal age of 27 years. We value fresh perspectives and innovative thinking.',
+    icon: Users,
   },
   {
     title: 'Values-Driven',
     description: 'Built on commitment, consistency, and credibility. Our leadership leads by example every day.',
+    icon: Shield,
   },
   {
     title: 'Global Network',
     description: 'Multi-country exposure across our network in Botswana, Zambia, Kenya, Nigeria, UK, and USA.',
+    icon: Globe,
   },
   {
     title: 'Growth Opportunities',
     description: 'Work on diverse projects across TMT, market research, and project management sectors.',
+    icon: TrendingUp,
   },
 ]
 
@@ -77,7 +82,7 @@ export default function Careers() {
         <div className="absolute inset-0 z-0 flex items-center justify-center">
           <div
             style={{
-              backgroundImage: 'url(/Hero%20background.png)',
+              backgroundImage: 'url(https://res.cloudinary.com/dfbhe27z4/image/upload/v1769501016/Hero_background_umzqw2.png)',
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
@@ -134,45 +139,128 @@ export default function Careers() {
       </section>
 
       {/* Why Join Us */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-white">
+        <div className="mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: '1400px', borderLeft: '1px solid #E5E7EB', borderRight: '1px solid #E5E7EB', paddingTop: '200px', paddingBottom: '200px' }}>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Why Join Us</h2>
+            <h2 
+              className="text-gray-900 mb-4"
+              style={{
+                fontFamily: '"Instrument Serif"',
+                fontSize: '48px',
+                fontWeight: 400
+              }}
+            >Why Join Us</h2>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {whyJoinUs.map((item, index) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-gray-50 p-6 rounded-lg"
-              >
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-gray-600 text-sm">{item.description}</p>
-              </motion.div>
-            ))}
+            {whyJoinUs.map((item, index) => {
+              const IconComponent = item.icon
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="bg-gray-50 p-6"
+                >
+                  {index === 0 ? (
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg" 
+                      viewBox="0 0 24 24" 
+                      width="24" 
+                      height="24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="1" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round" 
+                      className="w-12 h-12 text-brand mb-4"
+                      style={{ opacity: 1 }}
+                    >
+                      <path d="M12 13a3 3 0 1 0 0-6a3 3 0 0 0 0 6m-5.799 5.744A4 4 0 0 1 10 16h4a4 4 0 0 1 3.798 2.741"/>
+                      <path d="M19.875 6.27c.7.398 1.13 1.143 1.125 1.948v7.284c0 .809-.443 1.555-1.158 1.948l-6.75 4.27a2.27 2.27 0 0 1-2.184 0l-6.75-4.27A2.23 2.23 0 0 1 3 15.502V8.217c0-.809.443-1.554 1.158-1.947l6.75-3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98z"/>
+                    </svg>
+                  ) : index === 1 ? (
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg" 
+                      viewBox="0 0 24 24" 
+                      width="48" 
+                      height="48" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="1" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round" 
+                      className="w-12 h-12 text-brand mb-4"
+                      style={{ opacity: 1 }}
+                    >
+                      <path d="M12 3a12 12 0 0 0 8.5 3A12 12 0 0 1 12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3"/>
+                      <path d="m4 14l8-3l8 3"/>
+                    </svg>
+                  ) : index === 2 ? (
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg" 
+                      viewBox="0 0 24 24" 
+                      width="24" 
+                      height="24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="1" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round" 
+                      className="w-12 h-12 text-brand mb-4"
+                      style={{ opacity: 1 }}
+                    >
+                      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0m.6-3h16.8M3.6 15h16.8"/>
+                      <path d="M11.5 3a17 17 0 0 0 0 18m1-18a17 17 0 0 1 0 18"/>
+                    </svg>
+                  ) : index === 3 ? (
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg" 
+                      viewBox="0 0 24 24" 
+                      width="24" 
+                      height="24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="1" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round" 
+                      className="w-12 h-12 text-brand mb-4"
+                      style={{ opacity: 1 }}
+                    >
+                      <path fill="none" d="M4 19h16M4 15l4-6l4 2l4-5l4 4"/>
+                    </svg>
+                  ) : (
+                    <IconComponent className="w-12 h-12 text-brand mb-4" />
+                  )}
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.title}</h3>
+                  <p className="text-gray-600 text-sm">{item.description}</p>
+                </motion.div>
+              )
+            })}
           </div>
         </div>
       </section>
 
       {/* Open Positions */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="w-full" style={{ paddingTop: '0px', paddingBottom: '0px', paddingLeft: '0px', paddingRight: '0px', borderWidth: '0px', borderColor: 'rgba(0, 0, 0, 0)', borderStyle: 'none', borderImage: 'none' }}>
+        <div className="mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: '1400px', borderLeft: '1px solid #E5E7EB', borderRight: '1px solid #E5E7EB', backgroundColor: 'rgba(249, 250, 251, 1)', paddingTop: '100px', paddingBottom: '100px' }}>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mb-12"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Open Positions</h2>
+            <h2 
+              className="text-5xl font-normal text-gray-900 mb-4"
+              style={{ fontFamily: '"Instrument Serif"' }}
+            >Open Positions</h2>
           </motion.div>
 
           {jobs.length === 0 ? (
@@ -182,8 +270,23 @@ export default function Careers() {
               className="text-center py-20"
             >
               <div className="max-w-md mx-auto">
-                <div className="w-24 h-24 bg-brand/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Briefcase className="w-12 h-12 text-brand" />
+                <div className="w-24 h-24 bg-brand/10 rounded-none flex items-center justify-center mx-auto mb-6">
+                  <svg 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    viewBox="0 0 24 24" 
+                    width="24" 
+                    height="24" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    strokeWidth="1" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round" 
+                    className="w-12 h-12 text-brand"
+                    style={{ opacity: 1 }}
+                  >
+                    <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm5-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-4 5v.01"/>
+                    <path d="M3 13a20 20 0 0 0 18 0"/>
+                  </svg>
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-3">
                   No open positions at the moment

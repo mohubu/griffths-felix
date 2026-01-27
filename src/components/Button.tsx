@@ -23,7 +23,7 @@ export default function Button({
   disabled,
   type = 'button',
 }: ButtonProps) {
-  const baseStyles = 'px-6 py-3 rounded-md font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2'
+  const baseStyles = 'px-6 py-3 rounded-none font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2'
   
   const variants = {
     primary: 'bg-brand text-white hover:bg-brand-dark focus:ring-brand',

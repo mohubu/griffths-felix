@@ -5,6 +5,7 @@ import Hero from '../components/Hero'
 import Button from '../components/Button'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { animateCounter } from '../utils/counter'
+import { getImageUrl } from '../utils/cdn'
 
 // Lazy load heavy components
 const WorldMap = lazy(() => import('../components/ui/world-map'))
@@ -14,8 +15,6 @@ import {
   Users,
   Briefcase,
   TrendingUp,
-  Award,
-  CheckCircle,
   X,
   Plus,
 } from 'lucide-react'
@@ -171,6 +170,13 @@ export default function Home() {
     }
   }, [])
 
+  // Preload hover images
+  useEffect(() => {
+    const hoverImageUrl = 'https://res.cloudinary.com/dfbhe27z4/image/upload/v1769503431/Research_and_advisory_hover_hltjhy.png'
+    const img = new Image()
+    img.src = hoverImageUrl
+  }, [])
+
   const stats = [
     { value: 70, suffix: '%', label: 'Youth Workforce', sublabel: 'Modal age 27 years' },
     { value: 43, suffix: '%', label: 'Women Representation' },
@@ -278,7 +284,7 @@ export default function Home() {
               >
                 <div className="aspect-video bg-gradient-to-br from-brand/20 to-brand/10 flex items-center justify-center overflow-hidden">
                   <img 
-                    src="/Company vision image.png" 
+                    src={getImageUrl('Company vision image.png')}
                     alt="Company Vision"
                     className="w-full h-full object-cover"
                     loading="lazy"
@@ -436,13 +442,13 @@ export default function Home() {
               transition={{ delay: 0 }}
               className="md:col-span-4 md:row-span-1"
             >
-              <div className="relative bg-white cursor-pointer h-full overflow-hidden">
+              <div className="relative bg-white cursor-pointer h-full overflow-hidden bento-card-hover">
                 {/* Background Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-brand/5 to-transparent" />
                 
                 {/* Content - Horizontal Layout */}
                 <div 
-                  className="relative h-full flex flex-col items-center px-8 gap-8" 
+                  className="relative h-full flex flex-col items-start justify-start px-8 gap-8" 
                   style={{ 
                     height: '400px', 
                     paddingTop: '32px', 
@@ -456,18 +462,34 @@ export default function Home() {
                 >
                   {/* Text Content - Left Side */}
                   <div className="flex-1 flex flex-col" style={{ height: '100%', justifyContent: 'flex-end', alignItems: 'flex-start' }}>
-                    <h3 className="text-2xl font-semibold text-gray-900 mb-3">{services[0].title}</h3>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-3">{services[0].title}</h3>
                     <p className="text-gray-600 text-base" style={{ fontSize: '14px' }}>{services[0].description}</p>
                   </div>
                   
                   {/* Image/Icon Space - Right Side */}
-                  <div className="flex-shrink-0" style={{ width: '100%', height: '100%' }}>
+                  <div className="flex-shrink-0 relative" style={{ width: '100%', height: '100%', backgroundColor: '#f9fafb' }}>
                     <img 
-                      src="/Reaseach bento.png" 
+                      src="https://res.cloudinary.com/dfbhe27z4/image/upload/v1769501092/Research_and_advisory_rest_j88aaw.png"
                       alt="Research & Advisory in TMT Industry"
-                      className="object-cover"
-                      style={{ width: '100%', height: '100%', borderRadius: '0px' }}
-                      loading="lazy"
+                      className="object-cover bento-image-rest"
+                      style={{ width: '100%', height: '100%', borderRadius: '0px', position: 'absolute', top: 0, left: 0, transition: 'opacity 0.3s ease-in-out' }}
+                    />
+                    <img 
+                      src="https://res.cloudinary.com/dfbhe27z4/image/upload/v1769503431/Research_and_advisory_hover_hltjhy.png"
+                      alt="Research & Advisory in TMT Industry"
+                      className="object-cover bento-image-hover"
+                      style={{ width: '100%', height: '100%', borderRadius: '0px', position: 'absolute', top: 0, left: 0, opacity: 0, transition: 'opacity 0.3s ease-in-out' }}
+                      loading="eager"
+                      onError={(e) => {
+                        console.error('Hover image failed to load');
+                        // If hover image fails, prevent hiding the rest image
+                        const hoverImg = e.target as HTMLImageElement;
+                        hoverImg.style.display = 'none';
+                        const restImg = hoverImg.previousElementSibling as HTMLImageElement;
+                        if (restImg && restImg.classList.contains('bento-image-rest')) {
+                          restImg.style.opacity = '1';
+                        }
+                      }}
                     />
                   </div>
                 </div>
@@ -482,7 +504,7 @@ export default function Home() {
               transition={{ delay: 0.1 }}
               className="md:col-span-2 md:row-span-1"
             >
-              <div className="relative bg-white cursor-pointer h-full overflow-hidden">
+              <div className="relative bg-white cursor-pointer h-full overflow-hidden bento-card-hover">
                 {/* Background Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent" />
                 
@@ -498,13 +520,30 @@ export default function Home() {
                   }}
                 >
                   {/* Image Space */}
-                  <div className="flex-1 flex items-center justify-center mb-6">
+                  <div className="flex-1 flex items-center justify-center mb-6 relative">
                     <img 
-                      src="/Market bento.png" 
+                      src="https://res.cloudinary.com/dfbhe27z4/image/upload/v1769501074/Market_research_rest_onsgaa.png"
                       alt="Market Research Services"
-                      className="object-cover"
-                      style={{ width: '100%', height: '100%', maxHeight: '200px', borderRadius: '0px' }}
+                      className="object-cover bento-image-rest"
+                      style={{ width: '100%', height: '100%', maxHeight: '200px', borderRadius: '0px', position: 'absolute', top: 0, left: 0, transition: 'opacity 0.3s ease-in-out' }}
                       loading="lazy"
+                    />
+                    <img 
+                      src="https://res.cloudinary.com/dfbhe27z4/image/upload/v1769501115/Market_research_hover_g3yupa.png"
+                      alt="Market Research Services"
+                      className="object-cover bento-image-hover"
+                      style={{ width: '100%', height: '100%', maxHeight: '200px', borderRadius: '0px', position: 'absolute', top: 0, left: 0, opacity: 0, transition: 'opacity 0.3s ease-in-out' }}
+                      loading="eager"
+                      onError={(e) => {
+                        console.error('Hover image failed to load');
+                        // If hover image fails, prevent hiding the rest image
+                        const hoverImg = e.target as HTMLImageElement;
+                        hoverImg.style.display = 'none';
+                        const restImg = hoverImg.previousElementSibling as HTMLImageElement;
+                        if (restImg && restImg.classList.contains('bento-image-rest')) {
+                          restImg.style.opacity = '1';
+                        }
+                      }}
                     />
                   </div>
                   
@@ -525,7 +564,7 @@ export default function Home() {
               transition={{ delay: 0.2 }}
               className="md:col-span-2 md:row-span-1"
             >
-              <div className="relative bg-white cursor-pointer h-full overflow-hidden">
+              <div className="relative bg-white cursor-pointer h-full overflow-hidden bento-card-hover">
                 {/* Background Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-purple-50/50 to-transparent" />
                 
@@ -541,13 +580,30 @@ export default function Home() {
                   }}
                 >
                   {/* Image Space */}
-                  <div className="flex-1 flex items-center justify-center mb-6">
+                  <div className="flex-1 flex items-center justify-center mb-6 relative">
                     <img 
-                      src="/Project bento.png" 
+                      src="https://res.cloudinary.com/dfbhe27z4/image/upload/v1769501078/Project_management_rest_wndc0k.png"
                       alt="Project Management"
-                      className="object-cover"
-                      style={{ width: '100%', height: '100%', maxHeight: '200px', borderRadius: '0px' }}
+                      className="object-cover bento-image-rest"
+                      style={{ width: '100%', height: '100%', maxHeight: '200px', borderRadius: '0px', position: 'absolute', top: 0, left: 0, transition: 'opacity 0.3s ease-in-out' }}
                       loading="lazy"
+                    />
+                    <img 
+                      src="https://res.cloudinary.com/dfbhe27z4/image/upload/v1769501090/Project_management_hover_ftnt14.png"
+                      alt="Project Management"
+                      className="object-cover bento-image-hover"
+                      style={{ width: '100%', height: '100%', maxHeight: '200px', borderRadius: '0px', position: 'absolute', top: 0, left: 0, opacity: 0, transition: 'opacity 0.3s ease-in-out' }}
+                      loading="eager"
+                      onError={(e) => {
+                        console.error('Hover image failed to load');
+                        // If hover image fails, prevent hiding the rest image
+                        const hoverImg = e.target as HTMLImageElement;
+                        hoverImg.style.display = 'none';
+                        const restImg = hoverImg.previousElementSibling as HTMLImageElement;
+                        if (restImg && restImg.classList.contains('bento-image-rest')) {
+                          restImg.style.opacity = '1';
+                        }
+                      }}
                     />
                   </div>
                   
@@ -568,13 +624,13 @@ export default function Home() {
               transition={{ delay: 0.3 }}
               className="md:col-span-4 md:row-span-1"
             >
-              <div className="relative bg-white cursor-pointer h-full overflow-hidden">
+              <div className="relative bg-white cursor-pointer h-full overflow-hidden bento-card-hover">
                 {/* Background Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-green-50/50 to-transparent" />
                 
                 {/* Content - Horizontal Layout */}
                 <div 
-                  className="relative h-full flex flex-col items-center p-8 gap-8"
+                  className="relative h-full flex flex-col items-start justify-start p-8 gap-8"
                   style={{
                     borderWidth: '0px',
                     borderColor: 'rgba(0, 0, 0, 0)',
@@ -590,13 +646,29 @@ export default function Home() {
                   </div>
                   
                   {/* Image Space - Right Side */}
-                  <div className="flex-shrink-0" style={{ width: '300px', height: '100%' }}>
+                  <div className="flex-shrink-0 relative" style={{ width: '100%', height: '100%' }}>
                     <img 
-                      src="/statistical bento.png" 
+                      src="https://res.cloudinary.com/dfbhe27z4/image/upload/v1769501087/Statistics_rest_b74tlu.png"
                       alt="Specialised Statistical Services"
-                      className="object-cover"
-                      style={{ width: '100%', height: '100%', borderRadius: '0px' }}
+                      className="object-cover bento-image-rest"
+                      style={{ width: '100%', height: '100%', borderRadius: '0px', transition: 'opacity 0.3s ease-in-out' }}
                       loading="lazy"
+                    />
+                    <img 
+                      src="https://res.cloudinary.com/dfbhe27z4/image/upload/v1769501088/Statistics_hover_yfnmjo.png"
+                      alt="Specialised Statistical Services"
+                      className="object-cover bento-image-hover"
+                      style={{ width: '100%', height: '100%', borderRadius: '0px', position: 'absolute', top: 0, left: 0, opacity: 0, transition: 'opacity 0.3s ease-in-out' }}
+                      loading="eager"
+                      onError={(e) => {
+                        console.error('Hover image failed to load');
+                        const hoverImg = e.target as HTMLImageElement;
+                        hoverImg.style.display = 'none';
+                        const restImg = hoverImg.previousElementSibling as HTMLImageElement;
+                        if (restImg && restImg.classList.contains('bento-image-rest')) {
+                          restImg.style.opacity = '1';
+                        }
+                      }}
                     />
                   </div>
                 </div>
@@ -604,9 +676,74 @@ export default function Home() {
             </motion.div>
           </div>
 
+        </div>
+      </section>
+
+      {/* Recent Activity Section */}
+      <section className="bg-white">
+        <div 
+          className="px-4 sm:px-6 lg:px-8 relative" 
+          style={{ 
+            maxWidth: '1400px', 
+            margin: '0 auto',
+            paddingTop: '200px',
+            paddingBottom: '200px',
+            borderLeft: '0.5px solid rgba(0, 0, 0, 0.1)',
+            borderRight: '0.5px solid rgba(0, 0, 0, 0.1)',
+          } as React.CSSProperties}
+        >
+          {/* Header Section */}
+          <div className="mb-12">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center space-x-3">
+                <span className="w-3 h-3 bg-brand"></span>
+                <span className="text-sm font-semibold text-gray-600 uppercase tracking-wider">
+                  Recent Activity
+                </span>
+              </div>
+            </div>
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="heading-style-h3 text-3xl md:text-4xl lg:text-5xl font-serif font-medium text-gray-900 leading-tight mb-4"
+            >
+              Latest Updates & Insights
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-base text-gray-600 leading-relaxed"
+            >
+              Stay informed with our latest projects, insights, and industry developments.
+            </motion.p>
+          </div>
+
+          {/* Activity Items Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+            {/* Placeholder activity items - replace with actual data */}
+            {[1, 2, 3].map((item, index) => (
+              <motion.div
+                key={item}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-gray-50 p-6 border border-gray-200 hover:border-brand/30 transition-colors"
+              >
+                <div className="text-sm text-gray-500 mb-2">Recent Update</div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">Activity Title</h3>
+                <p className="text-gray-600 text-sm">Brief description of the recent activity or update.</p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* View All Button */}
           <div className="text-center">
-            <Button to="/services" variant="primary">
-              View All Services
+            <Button to="/insights" variant="primary">
+              View All
             </Button>
           </div>
         </div>
@@ -624,40 +761,6 @@ export default function Home() {
         }}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center p-6 bg-gray-50">
             <IndustriesAccordion />
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Indicators */}
-      <section className="py-16 bg-gray-50 bg-grid-pattern">
-        <div className="px-4 sm:px-6 lg:px-8" style={{ maxWidth: '1400px', margin: '0 auto' }}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="bg-white p-6 rounded-lg shadow-md text-center"
-            >
-              <Award className="w-12 h-12 text-brand mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">PPADB Recognised</h3>
-              <p className="text-gray-600 text-sm">
-                Project Management (Code 311) and Other Consultancy Services (Code 317)
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="bg-white p-6 rounded-lg shadow-md text-center"
-            >
-              <CheckCircle className="w-12 h-12 text-brand mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Prince2 Certified</h3>
-              <p className="text-gray-600 text-sm">
-                Project management methodology oriented with proven track record
-              </p>
-            </motion.div>
           </div>
         </div>
       </section>

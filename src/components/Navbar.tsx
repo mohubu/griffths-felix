@@ -84,7 +84,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1 flex-shrink-0">
+          <div className="hidden md:flex items-center space-x-1 flex-shrink-0 gap-3">
             {navLinks.map((link) => (
               <Link
                 key={link.path}

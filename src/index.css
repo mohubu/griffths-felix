@@ -333,7 +333,7 @@
   padding: 12px 24px;
   background-color: #92d050;
   color: white;
-  border-radius: 6px;
+  border-radius: 0px;
   font-weight: 500;
   text-decoration: none;
   transition: background-color 0.2s;
@@ -341,6 +341,20 @@
 
 .team-join-link a:hover {
   background-color: #7ab83a;
+}
+
+/* Bento Card Hover Effect */
+.bento-card-hover:hover .bento-image-rest {
+  opacity: 0;
+}
+
+.bento-card-hover:hover .bento-image-hover {
+  opacity: 1 !important;
+}
+
+/* Ensure hover image is loaded and ready */
+.bento-image-hover {
+  will-change: opacity;
 }
 
 /* Respect reduced motion preference */

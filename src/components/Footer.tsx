@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Facebook, Linkedin, Twitter } from 'lucide-react'
+import { getBackgroundImageUrl } from '../utils/cdn'
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
       <div className="absolute inset-0 z-0 flex items-center justify-center">
         <div
           style={{
-            backgroundImage: 'url(/Hero%20background.png)',
+            backgroundImage: 'url(https://res.cloudinary.com/dfbhe27z4/image/upload/v1769501016/Hero_background_umzqw2.png)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',

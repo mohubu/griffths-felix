@@ -7,11 +7,13 @@ export const TextGenerateEffect = ({
   className,
   filter = true,
   duration = 0.5,
+  startDelay = 0,
 }: {
   words: string;
   className?: string;
   filter?: boolean;
   duration?: number;
+  startDelay?: number;
 }) => {
   const [scope, animate] = useAnimate();
   let wordsArray = words.split(" ");
@@ -24,10 +26,10 @@ export const TextGenerateEffect = ({
       },
       {
         duration: duration ? duration : 1,
-        delay: stagger(0.2),
+        delay: stagger(0.08, { startDelay }),
       }
     );
-  }, [scope, animate, filter, duration]);
+  }, [scope, animate, filter, duration, startDelay]);
 
   const renderWords = () => {
     return (
