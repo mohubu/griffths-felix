@@ -90,13 +90,13 @@ function ServiceAccordionItem({ service, index }: { service: ServiceItem; index:
 export default function ServiceCardDark({
   title,
   description,
-  focus,
-  format,
-  price,
+  focus: _focus,
+  format: _format,
+  price: _price,
   services,
   whyItMatters,
-  icon: Icon,
-  gradientColor = 'rgb(184, 239, 67)',
+  icon: _Icon,
+  gradientColor: _gradientColor = 'rgb(184, 239, 67)',
 }: ServiceCardDarkProps) {
   return (
     <div 
